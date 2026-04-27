@@ -1,0 +1,8 @@
+Place your provided logo image file here with this exact name:
+
+hospital-logo.png
+
+Path:
+frontend/public/hospital-logo.png
+
+The UI (navbar + auth/register screens) is already wired to use it.
