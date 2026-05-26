@@ -16,23 +16,28 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="bg-blue-600 text-white shadow-lg">
-      <div className="container flex justify-between items-center h-16">
+    <nav className="sticky top-0 z-40 border-b border-white/40 bg-white/85 text-slate-900 shadow-sm backdrop-blur-xl">
+      <div className="container flex min-h-16 items-center justify-between gap-4 py-3">
         <div className="flex items-center gap-2">
           <AppLogo size="sm" showText={false} />
-          <span className="font-bold text-lg">Hospital Queue</span>
+          <div>
+            <span className="block text-lg font-bold leading-tight">MediCore Command</span>
+            <span className="hidden text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 sm:block">
+              Hospital operations
+            </span>
+          </div>
         </div>
 
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-3 sm:gap-5">
           {user ? (
             <>
-              <div className="flex flex-col items-end">
-                <p className="font-semibold">{user.name}</p>
-                <p className="text-sm text-blue-100">{user.role}</p>
+              <div className="hidden flex-col items-end sm:flex">
+                <p className="font-semibold text-slate-950">{user.name}</p>
+                <p className="text-sm text-slate-500">{user.role}</p>
               </div>
               <button
                 onClick={handleLogout}
-                className="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-lg transition"
+                className="btn-secondary px-4 py-2 text-sm"
               >
                 Logout
               </button>

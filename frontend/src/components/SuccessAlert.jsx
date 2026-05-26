@@ -15,13 +15,13 @@ const SuccessAlert = ({ message, onDismiss, autoDismissMs = 3000 }) => {
   if (!message) return null;
 
   return (
-    <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg flex justify-between items-center mb-4">
-      <span className="flex items-center gap-2">
-        <span className="text-lg">OK</span>
+    <div className="mb-4 flex items-start justify-between gap-3 rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 text-blue-800 shadow-sm">
+      <span className="flex items-center gap-2 font-medium">
+        <span className="text-sm font-bold">OK</span>
         {message}
       </span>
       {onDismiss ? (
-        <button onClick={onDismiss} className="text-green-700 hover:text-green-900 font-bold">
+        <button onClick={onDismiss} className="font-bold text-blue-700 hover:text-blue-950">
           x
         </button>
       ) : null}

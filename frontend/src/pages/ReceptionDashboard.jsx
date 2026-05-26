@@ -3,6 +3,7 @@ import Navbar from '../components/Navbar';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorAlert from '../components/ErrorAlert';
 import SuccessAlert from '../components/SuccessAlert';
+import InsightShowcase from '../components/InsightShowcase';
 import { api } from '../services/api';
 
 const initialFormState = {
@@ -106,31 +107,51 @@ const ReceptionDashboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="premium-shell">
       <Navbar />
 
       <div className="container py-8">
-        <h1 className="text-4xl font-bold text-gray-800 mb-8">Receptionist Dashboard</h1>
+        <div className="page-hero flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <div>
+            <p className="eyebrow">Front desk flow</p>
+            <h1 className="page-title">Receptionist Dashboard</h1>
+            <p className="page-subtitle">
+              Register walk-in patients, assign priority, and issue queue tokens quickly.
+            </p>
+          </div>
+          <button onClick={() => setShowRegistrationForm(true)} className="btn-primary">
+            + Register New Patient
+          </button>
+        </div>
 
         {error && <ErrorAlert message={error} onDismiss={() => setError('')} />}
         {success && <SuccessAlert message={success} onDismiss={() => setSuccess('')} />}
 
+        <InsightShowcase
+          eyebrow="Front desk stories"
+          title="Registration that feels fast and clear"
+          subtitle="Photo-led cards give the dashboard a modern healthcare operations feel while teams keep working."
+        />
+
         {showRegistrationForm && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 overflow-y-auto">
-            <div className="bg-white rounded-lg max-w-xl w-full my-8">
-              <div className="sticky top-0 bg-white border-b p-4 flex justify-between items-center">
-                <h2 className="font-bold text-lg">Register New Patient</h2>
+          <div className="modal-backdrop">
+            <div className="modal-panel">
+              <div className="sticky top-0 flex items-center justify-between border-b bg-white p-5">
+                <div>
+                  <p className="eyebrow">New token</p>
+                  <h2 className="text-xl font-bold text-slate-950">Register New Patient</h2>
+                </div>
                 <button
                   onClick={() => setShowRegistrationForm(false)}
-                  className="text-gray-500 hover:text-gray-700 font-bold text-xl"
+                  className="text-xl font-bold text-slate-500 hover:text-slate-900"
                 >
                   x
                 </button>
               </div>
-              <div className="p-4 max-h-[70vh] overflow-y-auto">
-                <form onSubmit={handleRegistration}>
-                  <div className="mb-4">
-                    <label className="block text-gray-700 font-semibold mb-2">Full Name *</label>
+              <div className="max-h-[72vh] overflow-y-auto p-5">
+                <form onSubmit={handleRegistration} className="space-y-4">
+                  <div>
+                    <label className="mb-2 block font-semibold text-slate-700">Full Name *</label>
                     <input
                       type="text"
                       name="name"
@@ -141,8 +162,8 @@ const ReceptionDashboard = () => {
                     />
                   </div>
 
-                  <div className="mb-4">
-                    <label className="block text-gray-700 font-semibold mb-2">
+                  <div>
+                    <label className="mb-2 block font-semibold text-slate-700">
                       Contact Number *
                     </label>
                     <input
@@ -155,8 +176,8 @@ const ReceptionDashboard = () => {
                     />
                   </div>
 
-                  <div className="mb-4">
-                    <label className="block text-gray-700 font-semibold mb-2">Email</label>
+                  <div>
+                    <label className="mb-2 block font-semibold text-slate-700">Email</label>
                     <input
                       type="email"
                       name="email"
@@ -166,9 +187,9 @@ const ReceptionDashboard = () => {
                     />
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div>
-                      <label className="block text-gray-700 font-semibold mb-2">Age *</label>
+                      <label className="mb-2 block font-semibold text-slate-700">Age *</label>
                       <input
                         type="number"
                         min="0"
@@ -181,7 +202,7 @@ const ReceptionDashboard = () => {
                     </div>
 
                     <div>
-                      <label className="block text-gray-700 font-semibold mb-2">Gender *</label>
+                      <label className="mb-2 block font-semibold text-slate-700">Gender *</label>
                       <select
                         name="gender"
                         value={formData.gender}
@@ -197,9 +218,9 @@ const ReceptionDashboard = () => {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div>
-                      <label className="block text-gray-700 font-semibold mb-2">
+                      <label className="mb-2 block font-semibold text-slate-700">
                         Department *
                       </label>
                       <select
@@ -222,7 +243,7 @@ const ReceptionDashboard = () => {
                     </div>
 
                     <div>
-                      <label className="block text-gray-700 font-semibold mb-2">Priority *</label>
+                      <label className="mb-2 block font-semibold text-slate-700">Priority *</label>
                       <select
                         name="priority"
                         value={formData.priority}
@@ -238,8 +259,8 @@ const ReceptionDashboard = () => {
                     </div>
                   </div>
 
-                  <div className="mb-4">
-                    <label className="block text-gray-700 font-semibold mb-2">Address</label>
+                  <div>
+                    <label className="mb-2 block font-semibold text-slate-700">Address</label>
                     <input
                       type="text"
                       name="address"
@@ -249,8 +270,8 @@ const ReceptionDashboard = () => {
                     />
                   </div>
 
-                  <div className="mb-4">
-                    <label className="block text-gray-700 font-semibold mb-2">Symptoms *</label>
+                  <div>
+                    <label className="mb-2 block font-semibold text-slate-700">Symptoms *</label>
                     <textarea
                       name="symptoms"
                       value={formData.symptoms}
@@ -270,31 +291,30 @@ const ReceptionDashboard = () => {
           </div>
         )}
 
-        <div className="mb-6">
-          <button
-            onClick={() => setShowRegistrationForm(true)}
-            className="btn-primary px-6 py-3 text-lg"
-          >
-            + Register New Patient
-          </button>
-        </div>
-
         <div className="card">
-          <h2 className="text-2xl font-bold text-gray-800 mb-4">Recent Registrations</h2>
+          <h2 className="section-title mb-4">Recent Registrations</h2>
           {recentRegistrations.length === 0 ? (
-            <div className="text-center py-8 text-gray-600">No recent registrations yet.</div>
+            <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 py-12 text-center text-slate-600">
+              No recent registrations yet.
+            </div>
           ) : (
             <div className="space-y-4">
               {recentRegistrations.map((registration, index) => (
-                <div key={`${registration.tokenNumber}-${index}`} className="card bg-white p-4 border">
-                  <p className="font-semibold text-gray-800">{registration.patientName}</p>
-                  <p className="text-gray-600 text-sm">Contact: {registration.contact}</p>
-                  <p className="text-gray-600 text-sm">
+                <div key={`${registration.tokenNumber}-${index}`} className="premium-table-row">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                  <p className="font-semibold text-slate-950">{registration.patientName}</p>
+                  <p className="text-sm text-slate-600">Contact: {registration.contact}</p>
+                  <p className="text-sm text-slate-600">
                     Department: {registration.department} | Priority: {registration.priority}
                   </p>
-                  <p className="text-gray-600 text-sm">
-                    Token: #{registration.tokenNumber || '-'} | Wait: {registration.waitTime}
-                  </p>
+                    </div>
+                    <div className="dynamic-strip rounded-lg bg-sky-50 px-4 py-3 text-right">
+                      <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-600">Token</p>
+                      <p className="text-2xl font-bold text-blue-800">#{registration.tokenNumber || '-'}</p>
+                      <p className="text-xs text-slate-500">Wait: {registration.waitTime}</p>
+                    </div>
+                  </div>
                 </div>
               ))}
             </div>

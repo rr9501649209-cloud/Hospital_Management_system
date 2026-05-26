@@ -6,6 +6,7 @@ import ErrorAlert from '../components/ErrorAlert';
 import SuccessAlert from '../components/SuccessAlert';
 import QueueCard from '../components/QueueCard';
 import VitalsForm from '../components/VitalsForm';
+import InsightShowcase from '../components/InsightShowcase';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 
@@ -214,63 +215,85 @@ const DoctorDashboard = () => {
   if (loading) return <LoadingSpinner message="Loading doctor queue..." />;
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="premium-shell">
       <Navbar />
 
       <div className="container py-8">
-        <h1 className="text-4xl font-bold text-gray-800 mb-8">Doctor Dashboard</h1>
+        <div className="page-hero flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <div>
+            <p className="eyebrow">Clinical queue</p>
+            <h1 className="page-title">Doctor Dashboard</h1>
+            <p className="page-subtitle">
+              Call patients, track live queue movement, record vitals, and close consultations.
+            </p>
+          </div>
+          <button onClick={handleCallNext} disabled={actionLoading} className="btn-primary">
+            {actionLoading ? 'Processing...' : 'Call Next Patient'}
+          </button>
+        </div>
 
         {error && <ErrorAlert message={error} onDismiss={() => setError('')} />}
         {success && <SuccessAlert message={success} onDismiss={() => setSuccess('')} />}
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-          <div className="card bg-blue-50 border-l-4 border-blue-500">
-            <p className="text-gray-600 font-semibold">Department</p>
-            <p className="text-2xl font-bold text-blue-700">{department || 'N/A'}</p>
+        <InsightShowcase
+          eyebrow="Clinical stories"
+          title="Every token moves with context"
+          subtitle="Visual snapshots help clinical teams read flow, urgency, and readiness at a glance."
+        />
+
+        <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div className="metric-card stagger-1">
+            <p className="metric-label">Department</p>
+            <p className="metric-value text-blue-600">{department || 'N/A'}</p>
           </div>
-          <div className="card bg-indigo-50 border-l-4 border-indigo-500">
-            <p className="text-gray-600 font-semibold">Total Patients In Queue</p>
-            <p className="text-2xl font-bold text-indigo-700">{totalPatients}</p>
+          <div className="metric-card stagger-2">
+            <p className="metric-label">Total Patients In Queue</p>
+            <p className="metric-value text-indigo-700">{totalPatients}</p>
           </div>
-          <div className="card bg-green-50 border-l-4 border-green-500">
-            <p className="text-gray-600 font-semibold">Current Token Serving</p>
-            <p className="text-2xl font-bold text-green-700">
+          <div className="metric-card stagger-3">
+            <p className="metric-label">Current Token Serving</p>
+            <p className="metric-value text-sky-600">
               {currentTokenNumber ? `#${currentTokenNumber}` : 'None'}
             </p>
           </div>
         </div>
 
         <div className="card mb-6">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div>
-              <h2 className="text-2xl font-bold text-gray-800">Queue Controls</h2>
-              <p className="text-gray-600">
+              <h2 className="section-title">Queue Controls</h2>
+              <p className="text-slate-600">
                 Avg consultation time: {averageConsultationTime} minutes
               </p>
             </div>
-            <button onClick={handleCallNext} disabled={actionLoading} className="btn-primary">
-              {actionLoading ? 'Processing...' : 'Call Next Patient'}
+            <button onClick={fetchQueue} disabled={actionLoading} className="btn-secondary">
+              Refresh Queue
             </button>
           </div>
         </div>
 
         {currentPatient ? (
-          <div className="card mb-6 bg-emerald-50 border-l-4 border-emerald-500">
-            <h3 className="text-xl font-bold text-emerald-800 mb-2">Current Patient</h3>
-            <p className="text-gray-800 font-semibold">
+          <div className="dynamic-strip mb-6 rounded-lg border border-sky-200 bg-sky-50 p-6 shadow-sm">
+            <h3 className="mb-2 flex items-center gap-2 text-xl font-bold text-blue-950">
+              <span className="live-dot" />
+              Current Patient
+            </h3>
+            <p className="text-lg font-semibold text-slate-950">
               {currentPatient.patientId?.name || currentPatient.patientDetails?.name || 'Unknown'}
             </p>
-            <p className="text-gray-700">Token #{currentPatient.tokenNumber}</p>
-            <p className="text-gray-700">Priority: {currentPatient.priority}</p>
-            <p className="text-gray-700">Status: {currentPatient.status}</p>
-            <p className="text-gray-700 mt-2">
+            <div className="mt-4 grid grid-cols-1 gap-3 text-slate-700 sm:grid-cols-4">
+              <p className="rounded-lg bg-white/80 p-3">Token #{currentPatient.tokenNumber}</p>
+              <p className="rounded-lg bg-white/80 p-3">Priority: {currentPatient.priority}</p>
+              <p className="rounded-lg bg-white/80 p-3">Status: {currentPatient.status}</p>
+              <p className="rounded-lg bg-white/80 p-3">
               Response Timer:{' '}
               <span className="font-bold">
                 {countdownSeconds === null ? '00:00' : formatTimer(countdownSeconds)}
               </span>
             </p>
+            </div>
             {countdownSeconds === 0 ? (
-              <p className="text-sm text-red-700 mt-1">
+              <p className="mt-3 text-sm font-semibold text-rose-700">
                 No response window elapsed. System will auto mark no-show and move next.
               </p>
             ) : null}
@@ -278,9 +301,9 @@ const DoctorDashboard = () => {
         ) : null}
 
         {showVitalsForm && selectedPatient && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-            <div className="bg-white rounded-lg max-w-md w-full max-h-[80vh] overflow-y-auto">
-              <div className="sticky top-0 bg-white border-b p-4 flex justify-between items-center">
+          <div className="modal-backdrop">
+            <div className="modal-panel max-h-[85vh] max-w-md overflow-y-auto">
+              <div className="sticky top-0 flex items-center justify-between border-b bg-white p-4">
                 <h3 className="font-bold text-lg">
                   Patient:{' '}
                   {selectedPatient.patientId?.name ||
@@ -289,7 +312,7 @@ const DoctorDashboard = () => {
                 </h3>
                 <button
                   onClick={() => setShowVitalsForm(false)}
-                  className="text-gray-500 hover:text-gray-700 font-bold text-xl"
+                  className="text-xl font-bold text-slate-500 hover:text-slate-900"
                 >
                   x
                 </button>
@@ -307,10 +330,10 @@ const DoctorDashboard = () => {
         )}
 
         <div className="card">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">Department Queue</h2>
+          <h2 className="section-title mb-6">Department Queue</h2>
           {!queues.length ? (
             <div className="text-center py-8">
-              <p className="text-gray-600 text-lg">No active patients in queue.</p>
+              <p className="text-lg text-slate-600">No active patients in queue.</p>
             </div>
           ) : (
             queues.map((queueItem) => (

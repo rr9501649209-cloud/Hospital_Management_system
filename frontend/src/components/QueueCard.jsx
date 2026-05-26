@@ -1,16 +1,16 @@
 import React from 'react';
 
 const priorityBadgeMap = {
-  Emergency: 'bg-red-600',
-  Urgent: 'bg-orange-500',
-  Normal: 'bg-blue-600',
-  Low: 'bg-gray-600',
+  Emergency: 'bg-rose-600 text-white',
+  Urgent: 'bg-amber-500 text-white',
+  Normal: 'bg-blue-600 text-white',
+  Low: 'bg-slate-600 text-white',
 };
 
 const statusBadgeMap = {
   waiting: 'bg-blue-100 text-blue-800',
   'in-progress': 'bg-yellow-100 text-yellow-800',
-  completed: 'bg-green-100 text-green-800',
+  completed: 'bg-sky-100 text-sky-800',
   'no-show': 'bg-red-100 text-red-800',
   cancelled: 'bg-gray-100 text-gray-700',
 };
@@ -29,8 +29,8 @@ const QueueCard = ({ patient, isCurrent = false, onComplete, onRemove, onEnterVi
 
   return (
     <div
-      className={`card border-l-4 mb-3 ${
-        isCurrent ? 'border-emerald-500 bg-emerald-50' : 'border-blue-500'
+      className={`mb-3 rounded-lg border p-4 shadow-sm transition hover:shadow-md ${
+        isCurrent ? 'dynamic-strip border-sky-300 bg-sky-50' : 'border-sky-100 bg-white'
       }`}
     >
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -38,8 +38,8 @@ const QueueCard = ({ patient, isCurrent = false, onComplete, onRemove, onEnterVi
           <div className="flex flex-wrap items-center gap-2 mb-2">
             <div
               className={`${
-                priorityBadgeMap[priority] || 'bg-gray-600'
-              } text-white px-3 py-1 rounded-full font-bold`}
+                priorityBadgeMap[priority] || 'bg-slate-600 text-white'
+              } rounded-full px-3 py-1 font-bold`}
             >
               #{tokenNumber}
             </div>
@@ -59,15 +59,15 @@ const QueueCard = ({ patient, isCurrent = false, onComplete, onRemove, onEnterVi
               </span>
             ) : null}
             {isCurrent ? (
-              <span className="px-3 py-1 rounded-full text-sm font-semibold bg-emerald-200 text-emerald-900">
+              <span className="px-3 py-1 rounded-full text-sm font-semibold bg-sky-200 text-blue-950">
                 Current Patient
               </span>
             ) : null}
           </div>
 
-          <p className="text-gray-800 font-semibold">{patientName}</p>
-          <p className="text-gray-600 text-sm">{department}</p>
-          <p className="text-gray-500 text-xs mt-1">
+          <p className="font-semibold text-slate-950">{patientName}</p>
+          <p className="text-sm text-slate-600">{department}</p>
+          <p className="mt-1 text-xs text-slate-500">
             Arrived: {arrivedAt ? new Date(arrivedAt).toLocaleString() : 'N/A'}
           </p>
         </div>

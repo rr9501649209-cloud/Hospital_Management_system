@@ -74,22 +74,23 @@ const DoctorRegisterPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-500 to-blue-600 flex items-center justify-center p-4">
-      <div className="card max-w-md w-full bg-white rounded-lg shadow-2xl">
-        <div className="text-center mb-6">
+    <div className="auth-shell">
+      <div className="auth-form w-full max-w-md rounded-lg shadow-2xl">
+        <div className="mb-6 text-center">
           <div className="flex justify-center">
             <AppLogo size="lg" showText={false} />
           </div>
-          <h2 className="text-2xl font-bold text-gray-800 mt-2">Doctor Registration</h2>
-          <p className="text-gray-600 mt-1">Create your doctor account</p>
+          <p className="eyebrow mt-4">Clinical access</p>
+          <h2 className="mt-2 text-2xl font-bold text-slate-950">Doctor Registration</h2>
+          <p className="mt-1 text-slate-500">Create your doctor account</p>
         </div>
 
         {error ? <ErrorAlert message={error} onDismiss={() => setError('')} /> : null}
         {success ? <SuccessAlert message={success} onDismiss={() => setSuccess('')} /> : null}
 
-        <form onSubmit={handleSubmit}>
-          <div className="mb-4">
-            <label className="block text-gray-700 font-semibold mb-2">Name *</label>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="mb-2 block font-semibold text-slate-700">Name *</label>
             <input
               type="text"
               name="name"
@@ -100,8 +101,8 @@ const DoctorRegisterPage = () => {
             />
           </div>
 
-          <div className="mb-4">
-            <label className="block text-gray-700 font-semibold mb-2">Email *</label>
+          <div>
+            <label className="mb-2 block font-semibold text-slate-700">Email *</label>
             <input
               type="email"
               name="email"
@@ -112,8 +113,8 @@ const DoctorRegisterPage = () => {
             />
           </div>
 
-          <div className="mb-4">
-            <label className="block text-gray-700 font-semibold mb-2">Password *</label>
+          <div>
+            <label className="mb-2 block font-semibold text-slate-700">Password *</label>
             <input
               type="password"
               name="password"
@@ -124,8 +125,8 @@ const DoctorRegisterPage = () => {
             />
           </div>
 
-          <div className="mb-6">
-            <label className="block text-gray-700 font-semibold mb-2">Department *</label>
+          <div>
+            <label className="mb-2 block font-semibold text-slate-700">Department *</label>
             <select
               name="department"
               value={formData.department}
@@ -141,14 +142,14 @@ const DoctorRegisterPage = () => {
             </select>
           </div>
 
-          <button type="submit" disabled={loading} className="btn-primary w-full mb-4">
+          <button type="submit" disabled={loading} className="btn-primary w-full">
             {loading ? 'Registering...' : 'Register Doctor'}
           </button>
         </form>
 
-        <p className="text-center text-gray-600">
+        <p className="mt-6 text-center text-slate-600">
           Already registered?{' '}
-          <Link to="/login" className="text-blue-600 hover:underline font-semibold">
+          <Link to="/login" className="font-semibold text-blue-600 hover:underline">
             Login
           </Link>
         </p>

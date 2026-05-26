@@ -56,66 +56,111 @@ const LoginPage = () => {
   if (isLoading) return <LoadingSpinner message="Logging in..." />;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center p-4">
-      <div className="card max-w-md w-full bg-white rounded-lg shadow-2xl">
-        <div className="text-center mb-6">
-          <div className="flex justify-center">
-            <AppLogo size="lg" showText={false} />
+    <div className="auth-shell">
+      <div className="auth-panel">
+        <div className="auth-copy">
+          <div>
+            <AppLogo size="md" textClassName="text-white" />
+            <p className="mt-16 text-sm font-bold uppercase tracking-[0.22em] text-sky-100">
+              Premium care coordination
+            </p>
+            <h1 className="mt-4 text-5xl font-bold leading-tight">
+              Command every queue, department, and patient handoff with clarity.
+            </h1>
+            <p className="mt-5 max-w-xl text-lg text-sky-50">
+              A focused hospital operations cockpit for administrators, doctors,
+              reception teams, and patients.
+            </p>
+            <div className="hero-photo-card">
+              <img
+                src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=80"
+                alt=""
+              />
+              <div className="hero-photo-caption">
+                <span className="font-semibold">Smart queue visibility</span>
+                <span className="live-dot" />
+              </div>
+            </div>
           </div>
-          <h2 className="text-2xl font-bold text-gray-800 mt-3">Hospital Queue Login</h2>
-          <p className="text-gray-600 mt-1">Smart Queue Management System</p>
+          <div className="grid grid-cols-3 gap-3 text-sm">
+            <div className="floating-card rounded-lg border border-white/20 bg-white/10 p-4">
+              <p className="text-2xl font-bold">Live</p>
+              <p className="text-sky-50">Queue sync</p>
+            </div>
+            <div className="floating-card stagger-2 rounded-lg border border-white/20 bg-white/10 p-4">
+              <p className="text-2xl font-bold">Role</p>
+              <p className="text-sky-50">Smart access</p>
+            </div>
+            <div className="floating-card stagger-3 rounded-lg border border-white/20 bg-white/10 p-4">
+              <p className="text-2xl font-bold">Fast</p>
+              <p className="text-sky-50">Patient flow</p>
+            </div>
+          </div>
         </div>
 
-        {error ? <ErrorAlert message={error} onDismiss={() => setError('')} /> : null}
+        <div className="auth-form">
+          <div className="mb-8 text-center">
+            <div className="flex justify-center lg:hidden">
+              <AppLogo size="lg" showText={false} />
+            </div>
+            <p className="eyebrow">Secure access</p>
+            <h2 className="mt-2 text-3xl font-bold text-slate-950">Welcome back</h2>
+            <p className="mt-2 text-slate-500">Sign in with your registered email or contact.</p>
+          </div>
 
-        <form onSubmit={handleSubmit}>
-          <div className="mb-4">
-            <label className="block text-gray-700 font-semibold mb-2">Email or Contact</label>
+          {error ? <ErrorAlert message={error} onDismiss={() => setError('')} /> : null}
+
+          <form onSubmit={handleSubmit} className="space-y-5">
+          <div>
+            <label className="mb-2 block font-semibold text-slate-700">Email or Contact</label>
             <input
               type="text"
               value={identifier}
               onChange={(event) => setIdentifier(event.target.value)}
               placeholder="Email address or contact number"
-              className="input-field w-full"
+              className="input-field"
               required
             />
           </div>
 
-          <div className="mb-6">
-            <label className="block text-gray-700 font-semibold mb-2">Password</label>
+          <div>
+            <label className="mb-2 block font-semibold text-slate-700">Password</label>
             <input
               type="password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               placeholder="Enter password"
-              className="input-field w-full"
+              className="input-field"
               required
             />
           </div>
 
-          <button type="submit" disabled={isLoading} className="btn-primary w-full mb-4">
+          <button type="submit" disabled={isLoading} className="btn-primary w-full">
             {isLoading ? 'Logging in...' : 'Login'}
           </button>
         </form>
 
-        <p className="text-center text-gray-600">
+        <div className="mt-8 space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-4 text-center text-sm text-slate-600">
+        <p>
           New patient?{' '}
-          <Link to="/patient-register" className="text-blue-600 hover:underline font-semibold">
+          <Link to="/patient-register" className="font-semibold text-blue-600 hover:underline">
             Register here
           </Link>
         </p>
-        <p className="text-center text-gray-600 mt-2">
+        <p>
           New doctor?{' '}
-          <Link to="/doctor-register" className="text-blue-600 hover:underline font-semibold">
+          <Link to="/doctor-register" className="font-semibold text-blue-600 hover:underline">
             Register here
           </Link>
         </p>
-        <p className="text-center text-gray-600 mt-2">
+        <p>
           Staff account?{' '}
-          <Link to="/register" className="text-blue-600 hover:underline font-semibold">
+          <Link to="/register" className="font-semibold text-blue-600 hover:underline">
             Register here
           </Link>
         </p>
+        </div>
+        </div>
       </div>
     </div>
   );

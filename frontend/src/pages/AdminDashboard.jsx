@@ -3,6 +3,7 @@ import Navbar from '../components/Navbar';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorAlert from '../components/ErrorAlert';
 import SuccessAlert from '../components/SuccessAlert';
+import InsightShowcase from '../components/InsightShowcase';
 import { api } from '../services/api';
 
 /**
@@ -99,53 +100,66 @@ const AdminDashboard = () => {
   if (loading) return <LoadingSpinner message="Loading dashboard..." />;
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="premium-shell">
       <Navbar />
 
       <div className="container py-8">
-        <h1 className="text-4xl font-bold text-gray-800 mb-8">Admin Dashboard</h1>
+        <div className="page-hero flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <div>
+            <p className="eyebrow">Executive overview</p>
+            <h1 className="page-title">Admin Dashboard</h1>
+            <p className="page-subtitle">
+              Monitor staffing, patient movement, queue load, and operational snapshots.
+            </p>
+          </div>
+          <button onClick={fetchDashboardData} disabled={actionLoading} className="btn-secondary">
+            Refresh Stats
+          </button>
+        </div>
 
         {error && <ErrorAlert message={error} onDismiss={() => setError('')} />}
         {success && <SuccessAlert message={success} onDismiss={() => setSuccess('')} />}
 
+        <InsightShowcase />
+
         {stats ? (
           <>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-              <div className="card bg-blue-50 border-l-4 border-blue-500">
-                <p className="text-gray-600 font-semibold">Total Doctors</p>
-                <p className="text-3xl font-bold text-blue-600">{stats.totalDoctors || 0}</p>
+            <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+              <div className="metric-card stagger-1">
+                <p className="metric-label">Total Doctors</p>
+                <p className="metric-value text-blue-600">{stats.totalDoctors || 0}</p>
               </div>
 
-              <div className="card bg-blue-50 border-l-4 border-blue-500">
-                <p className="text-gray-600 font-semibold">Total Patients</p>
-                <p className="text-3xl font-bold text-blue-600">{stats.totalPatients || 0}</p>
+              <div className="metric-card stagger-2">
+                <p className="metric-label">Total Patients</p>
+                <p className="metric-value text-blue-700">{stats.totalPatients || 0}</p>
               </div>
 
-              <div className="card bg-yellow-50 border-l-4 border-yellow-500">
-                <p className="text-gray-600 font-semibold">Waiting</p>
-                <p className="text-3xl font-bold text-yellow-600">{stats.waiting || 0}</p>
+              <div className="metric-card stagger-3">
+                <p className="metric-label">Waiting</p>
+                <p className="metric-value text-amber-600">{stats.waiting || 0}</p>
               </div>
 
-              <div className="card bg-green-50 border-l-4 border-green-500">
-                <p className="text-gray-600 font-semibold">In Progress</p>
-                <p className="text-3xl font-bold text-green-600">{stats.inProgress || 0}</p>
+              <div className="metric-card stagger-4">
+                <p className="metric-label">In Progress</p>
+                <p className="metric-value text-sky-600">{stats.inProgress || 0}</p>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-              <div className="card bg-indigo-50 border-l-4 border-indigo-500">
-                <p className="text-gray-600 font-semibold">Completed</p>
-                <p className="text-3xl font-bold text-indigo-600">{stats.completed || 0}</p>
+            <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              <div className="metric-card">
+                <p className="metric-label">Completed</p>
+                <p className="metric-value text-indigo-700">{stats.completed || 0}</p>
               </div>
-              <div className="card bg-red-50 border-l-4 border-red-500">
-                <p className="text-gray-600 font-semibold">No Show</p>
-                <p className="text-3xl font-bold text-red-600">
+              <div className="metric-card">
+                <p className="metric-label">No Show</p>
+                <p className="metric-value text-rose-700">
                   {stats.noShow || stats.noShowPatients || 0}
                 </p>
               </div>
-              <div className="card bg-slate-50 border-l-4 border-slate-500">
-                <p className="text-gray-600 font-semibold">Avg Consultation</p>
-                <p className="text-3xl font-bold text-slate-700">
+              <div className="metric-card">
+                <p className="metric-label">Avg Consultation</p>
+                <p className="metric-value text-slate-800">
                   {stats.averageConsultationTime || 0} min
                 </p>
               </div>
@@ -155,15 +169,15 @@ const AdminDashboard = () => {
 
         {stats && Array.isArray(stats.departmentStats) ? (
           <div className="card mb-8">
-            <h2 className="text-2xl font-bold text-gray-800 mb-4">Queue by Department</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <h2 className="section-title mb-4">Queue by Department</h2>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {stats.departmentStats.map((dept) => (
                 <div
                   key={dept._id || 'unknown'}
-                  className="flex justify-between items-center p-3 bg-gray-50 rounded-lg"
+                  className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 p-4"
                 >
-                  <span className="font-semibold text-gray-700">{dept._id || 'Unknown'}</span>
-                  <span className="bg-blue-600 text-white px-3 py-1 rounded-full font-bold">
+                  <span className="font-semibold text-slate-700">{dept._id || 'Unknown'}</span>
+                  <span className="pill bg-blue-600 text-white">
                     {dept.total || 0}
                   </span>
                 </div>
@@ -173,33 +187,26 @@ const AdminDashboard = () => {
         ) : null}
 
         <div className="card mb-8">
-          <h2 className="text-2xl font-bold text-gray-800 mb-4">Actions</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <button
-              onClick={fetchDashboardData}
-              disabled={actionLoading}
-              className="btn-primary p-4 text-lg"
-            >
-              Refresh Stats
-            </button>
+          <h2 className="section-title mb-4">Actions</h2>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <button
               onClick={handleLoadUsers}
               disabled={actionLoading}
-              className="btn-primary p-4 text-lg"
+              className="btn-primary py-4 text-base"
             >
               Load Users
             </button>
             <button
               onClick={handleLoadQueueOverview}
               disabled={actionLoading}
-              className="btn-primary p-4 text-lg"
+              className="btn-primary py-4 text-base"
             >
               Load Queue Overview
             </button>
             <button
               onClick={handleExportSnapshot}
               disabled={actionLoading}
-              className="btn-primary p-4 text-lg"
+              className="btn-secondary py-4 text-base"
             >
               Export Snapshot
             </button>
@@ -208,18 +215,19 @@ const AdminDashboard = () => {
 
         {users.doctors.length || users.receptionists.length ? (
           <div className="card mb-8">
-            <h2 className="text-2xl font-bold text-gray-800 mb-4">Staff Overview</h2>
-            <p className="text-gray-700 mb-2">Doctors: {doctorCount}</p>
-            <p className="text-gray-700 mb-4">Receptionists: {receptionistCount}</p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <h2 className="section-title mb-2">Staff Overview</h2>
+            <p className="mb-4 text-slate-600">
+              Doctors: {doctorCount} | Receptionists: {receptionistCount}
+            </p>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
-                <h3 className="font-semibold text-gray-800 mb-2">Doctors</h3>
+                <h3 className="mb-3 font-semibold text-slate-800">Doctors</h3>
                 <div className="space-y-2">
                   {users.doctors.map((doctor) => (
-                    <div key={doctor._id} className="p-2 bg-gray-50 rounded">
+                    <div key={doctor._id} className="premium-table-row">
                       <p className="font-semibold">{doctor.name}</p>
-                      <p className="text-sm text-gray-600">{doctor.email}</p>
-                      <p className="text-sm text-gray-600">
+                      <p className="text-sm text-slate-600">{doctor.email}</p>
+                      <p className="text-sm text-slate-600">
                         Department: {doctor.department || 'N/A'}
                       </p>
                     </div>
@@ -227,12 +235,12 @@ const AdminDashboard = () => {
                 </div>
               </div>
               <div>
-                <h3 className="font-semibold text-gray-800 mb-2">Receptionists</h3>
+                <h3 className="mb-3 font-semibold text-slate-800">Receptionists</h3>
                 <div className="space-y-2">
                   {users.receptionists.map((staff) => (
-                    <div key={staff._id} className="p-2 bg-gray-50 rounded">
+                    <div key={staff._id} className="premium-table-row">
                       <p className="font-semibold">{staff.name}</p>
-                      <p className="text-sm text-gray-600">{staff.email}</p>
+                      <p className="text-sm text-slate-600">{staff.email}</p>
                     </div>
                   ))}
                 </div>
@@ -243,12 +251,14 @@ const AdminDashboard = () => {
 
         {queueOverview ? (
           <div className="card">
-            <h2 className="text-2xl font-bold text-gray-800 mb-4">Queue Overview</h2>
-            <p className="text-gray-700">Total Patients: {queueOverview.totalPatients || 0}</p>
-            <p className="text-gray-700">Waiting: {queueOverview.waitingPatients || 0}</p>
-            <p className="text-gray-700">In Progress: {queueOverview.inProgressPatients || 0}</p>
-            <p className="text-gray-700">Completed: {queueOverview.completedPatients || 0}</p>
-            <p className="text-gray-700">No Show: {queueOverview.noShowPatients || 0}</p>
+            <h2 className="section-title mb-4">Queue Overview</h2>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              <p className="premium-table-row">Total: {queueOverview.totalPatients || 0}</p>
+              <p className="premium-table-row">Waiting: {queueOverview.waitingPatients || 0}</p>
+              <p className="premium-table-row">In Progress: {queueOverview.inProgressPatients || 0}</p>
+              <p className="premium-table-row">Completed: {queueOverview.completedPatients || 0}</p>
+              <p className="premium-table-row">No Show: {queueOverview.noShowPatients || 0}</p>
+            </div>
           </div>
         ) : null}
       </div>

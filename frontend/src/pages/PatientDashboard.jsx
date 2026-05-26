@@ -4,6 +4,7 @@ import { api } from '../services/api';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorAlert from '../components/ErrorAlert';
 import Navbar from '../components/Navbar';
+import InsightShowcase from '../components/InsightShowcase';
 import { useAuth } from '../context/AuthContext';
 
 const API_URL =
@@ -112,14 +113,15 @@ export default function PatientDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="premium-shell">
       <Navbar />
-      <div className="max-w-5xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
-        <div className="bg-white shadow rounded-lg p-6">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div className="container py-8">
+        <div className="page-hero">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">Patient Dashboard</h1>
-              <p className="text-gray-600 mt-2">
+              <p className="eyebrow">Patient portal</p>
+              <h1 className="page-title">Patient Dashboard</h1>
+              <p className="page-subtitle">
                 Live queue status, token updates, and turn alerts.
               </p>
             </div>
@@ -131,18 +133,25 @@ export default function PatientDashboard() {
           {error && <ErrorAlert message={error} onDismiss={() => setError('')} />}
 
           {alertMessage ? (
-            <div className="mt-6 p-4 rounded-lg bg-amber-100 border border-amber-300 text-amber-900 font-semibold">
+            <div className="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-4 font-semibold text-amber-900">
               {alertMessage}
             </div>
           ) : null}
+        </div>
 
-          <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="border rounded-lg p-6 bg-gray-50">
-              <h2 className="text-xl font-semibold text-gray-800 mb-4">Profile Details</h2>
+          <InsightShowcase
+            eyebrow="Care journey"
+            title="A calmer way to follow your hospital visit"
+            subtitle="Patients can see status, estimated wait, and queue movement in a more visual experience."
+          />
+
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div className="card">
+              <h2 className="section-title mb-4">Profile Details</h2>
               {!patient ? (
-                <p className="text-gray-600">No profile information available.</p>
+                <p className="text-slate-600">No profile information available.</p>
               ) : (
-                <div className="space-y-3 text-gray-700">
+                <div className="space-y-3 text-slate-700">
                   <p>
                     <strong>Name:</strong> {patient.name}
                   </p>
@@ -168,50 +177,52 @@ export default function PatientDashboard() {
               )}
             </div>
 
-            <div className="border rounded-lg p-6 bg-gray-50">
-              <h2 className="text-xl font-semibold text-gray-800 mb-4">Queue Information</h2>
+            <div className="card">
+              <h2 className="section-title mb-4">Queue Information</h2>
               {!queueInfo ? (
-                <p className="text-gray-600">No active queue entry found.</p>
+                <p className="text-slate-600">No active queue entry found.</p>
               ) : (
-                <div className="space-y-3 text-gray-700">
-                  <p>
-                    <strong>Current token serving:</strong>{' '}
-                    {currentTokenNumber ? `#${currentTokenNumber}` : 'N/A'}
-                  </p>
-                  <p>
-                    <strong>Your token:</strong> #{queueInfo.tokenNumber}
-                  </p>
-                  <p>
-                    <strong>Department:</strong> {queueInfo.department}
-                  </p>
-                  <p>
-                    <strong>Status:</strong> {queueInfo.status}
-                  </p>
-                  <p>
-                    <strong>Priority:</strong> {queueInfo.priority}
-                  </p>
-                  <p>
-                    <strong>Queue position:</strong>{' '}
-                    {waitTimeInfo?.position || queueInfo.position || 'N/A'}
-                  </p>
-                  <p>
-                    <strong>Patients ahead:</strong> {patientsAhead}
-                  </p>
-                  <p>
-                    <strong>Average consultation time:</strong>{' '}
-                    {waitTimeInfo?.averageConsultationTime ||
-                      queueInfo.averageConsultationTime ||
-                      'N/A'}{' '}
-                    minutes
-                  </p>
-                  <p>
-                    <strong>Estimated wait time:</strong> {displayedWaitTime}
-                  </p>
+                <div>
+                  <div className="dynamic-strip mb-5 rounded-lg bg-sky-50 p-5 text-center">
+                    <p className="text-sm font-bold uppercase tracking-[0.18em] text-blue-600">
+                      Your token
+                    </p>
+                    <p className="mt-1 text-5xl font-bold text-blue-950">
+                      #{queueInfo.tokenNumber}
+                    </p>
+                    <p className="mt-2 text-slate-600">Estimated wait: {displayedWaitTime}</p>
+                  </div>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <p className="premium-table-row">
+                      <strong>Serving:</strong> {currentTokenNumber ? `#${currentTokenNumber}` : 'N/A'}
+                    </p>
+                    <p className="premium-table-row">
+                      <strong>Department:</strong> {queueInfo.department}
+                    </p>
+                    <p className="premium-table-row">
+                      <strong>Status:</strong> {queueInfo.status}
+                    </p>
+                    <p className="premium-table-row">
+                      <strong>Priority:</strong> {queueInfo.priority}
+                    </p>
+                    <p className="premium-table-row">
+                      <strong>Position:</strong> {waitTimeInfo?.position || queueInfo.position || 'N/A'}
+                    </p>
+                    <p className="premium-table-row">
+                      <strong>Ahead:</strong> {patientsAhead}
+                    </p>
+                    <p className="premium-table-row sm:col-span-2">
+                      <strong>Average consultation:</strong>{' '}
+                      {waitTimeInfo?.averageConsultationTime ||
+                        queueInfo.averageConsultationTime ||
+                        'N/A'}{' '}
+                      minutes
+                    </p>
+                  </div>
                 </div>
               )}
             </div>
           </div>
-        </div>
       </div>
     </div>
   );

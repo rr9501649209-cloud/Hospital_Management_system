@@ -76,30 +76,30 @@ export default function PatientRegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="auth-shell py-12">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <div className="flex justify-center">
           <AppLogo size="lg" showText={false} />
         </div>
-        <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
+        <h2 className="mt-6 text-center text-3xl font-bold text-white">
           Patient Registration
         </h2>
-        <p className="mt-2 text-center text-sm text-gray-600">
+        <p className="mt-2 text-center text-sm text-sky-50">
           Register to join the hospital queue
         </p>
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
+        <div className="rounded-lg border border-white/60 bg-white px-4 py-8 shadow-2xl sm:px-10">
           <form className="space-y-6" onSubmit={handleSubmit}>
             {error && (
-              <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">
+              <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-rose-700">
                 {error}
               </div>
             )}
 
             <div>
-              <label htmlFor="name" className="block text-sm font-medium text-gray-700">
+              <label htmlFor="name" className="block text-sm font-semibold text-slate-700">
                 Full Name
               </label>
               <div className="mt-1">
@@ -110,7 +110,7 @@ export default function PatientRegisterPage() {
                   required
                   value={formData.name}
                   onChange={handleChange}
-                  className="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                  className="input-field"
                   placeholder="Enter your full name"
                 />
               </div>
@@ -118,7 +118,7 @@ export default function PatientRegisterPage() {
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div>
-                <label htmlFor="dateOfBirth" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="dateOfBirth" className="block text-sm font-semibold text-slate-700">
                   Date of Birth
                 </label>
                 <div className="mt-1">
@@ -129,13 +129,13 @@ export default function PatientRegisterPage() {
                     required
                     value={formData.dateOfBirth}
                     onChange={handleChange}
-                    className="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                    className="input-field"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="gender" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="gender" className="block text-sm font-semibold text-slate-700">
                   Gender
                 </label>
                 <div className="mt-1">
@@ -145,7 +145,7 @@ export default function PatientRegisterPage() {
                     required
                     value={formData.gender}
                     onChange={handleChange}
-                    className="block w-full px-3 py-2 border border-gray-300 rounded-md bg-white focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                    className="input-field"
                   >
                     <option value="">Select gender</option>
                     <option value="Male">Male</option>
@@ -158,7 +158,7 @@ export default function PatientRegisterPage() {
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div>
-                <label htmlFor="password" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="password" className="block text-sm font-semibold text-slate-700">
                   Password
                 </label>
                 <div className="mt-1">
@@ -169,14 +169,14 @@ export default function PatientRegisterPage() {
                     required
                     value={formData.password}
                     onChange={handleChange}
-                    className="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                    className="input-field"
                     placeholder="Create a password"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="priority" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="priority" className="block text-sm font-semibold text-slate-700">
                   Priority
                 </label>
                 <div className="mt-1">
@@ -186,7 +186,7 @@ export default function PatientRegisterPage() {
                     required
                     value={formData.priority}
                     onChange={handleChange}
-                    className="block w-full px-3 py-2 border border-gray-300 rounded-md bg-white focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                    className="input-field"
                   >
                     <option value="Emergency">Emergency</option>
                     <option value="Urgent">Urgent</option>
@@ -198,7 +198,7 @@ export default function PatientRegisterPage() {
             </div>
 
             <div>
-              <label htmlFor="department" className="block text-sm font-medium text-gray-700">
+              <label htmlFor="department" className="block text-sm font-semibold text-slate-700">
                 Department
               </label>
               <div className="mt-1">
@@ -208,7 +208,7 @@ export default function PatientRegisterPage() {
                   required
                   value={formData.department}
                   onChange={handleChange}
-                  className="block w-full px-3 py-2 border border-gray-300 rounded-md bg-white focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                  className="input-field"
                 >
                   <option value="OPD">OPD</option>
                   <option value="Lab">Lab</option>
@@ -219,7 +219,7 @@ export default function PatientRegisterPage() {
             </div>
 
             <div>
-              <label htmlFor="contact" className="block text-sm font-medium text-gray-700">
+              <label htmlFor="contact" className="block text-sm font-semibold text-slate-700">
                 Contact Number
               </label>
               <div className="mt-1">
@@ -230,14 +230,14 @@ export default function PatientRegisterPage() {
                   required
                   value={formData.contact}
                   onChange={handleChange}
-                  className="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                  className="input-field"
                   placeholder="Enter your contact number"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+              <label htmlFor="email" className="block text-sm font-semibold text-slate-700">
                 Email (optional)
               </label>
               <div className="mt-1">
@@ -247,14 +247,14 @@ export default function PatientRegisterPage() {
                   type="email"
                   value={formData.email}
                   onChange={handleChange}
-                  className="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                  className="input-field"
                   placeholder="Enter your email address"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="address" className="block text-sm font-medium text-gray-700">
+              <label htmlFor="address" className="block text-sm font-semibold text-slate-700">
                 Address (optional)
               </label>
               <div className="mt-1">
@@ -264,14 +264,14 @@ export default function PatientRegisterPage() {
                   type="text"
                   value={formData.address}
                   onChange={handleChange}
-                  className="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                  className="input-field"
                   placeholder="Enter your address"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="symptoms" className="block text-sm font-medium text-gray-700">
+              <label htmlFor="symptoms" className="block text-sm font-semibold text-slate-700">
                 Symptoms
               </label>
               <div className="mt-1">
@@ -282,7 +282,7 @@ export default function PatientRegisterPage() {
                   required
                   value={formData.symptoms}
                   onChange={handleChange}
-                  className="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                  className="input-field"
                   placeholder="Describe your symptoms"
                 />
               </div>
@@ -292,7 +292,7 @@ export default function PatientRegisterPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="btn-primary w-full"
               >
                 {loading ? 'Registering...' : 'Register Patient'}
               </button>
@@ -305,7 +305,7 @@ export default function PatientRegisterPage() {
                 <div className="w-full border-t border-gray-300" />
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-2 bg-white text-gray-500">
+                <span className="bg-white px-2 text-slate-500">
                   Already have an account?
                 </span>
               </div>
@@ -314,7 +314,7 @@ export default function PatientRegisterPage() {
             <div className="mt-6">
               <button
                 onClick={() => navigate('/login')}
-                className="w-full flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                className="btn-secondary w-full"
               >
                 Sign In
               </button>

@@ -83,14 +83,15 @@ const RegisterPage = () => {
   if (isLoading) return <LoadingSpinner message="Creating account..." />;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center p-4">
-      <div className="card max-w-md w-full bg-white rounded-lg shadow-2xl">
-        <div className="text-center mb-6">
+    <div className="auth-shell">
+      <div className="auth-form w-full max-w-md rounded-lg shadow-2xl">
+        <div className="mb-6 text-center">
           <div className="flex justify-center">
             <AppLogo size="lg" showText={false} />
           </div>
-          <h2 className="text-2xl font-bold text-gray-800 mt-2">Create Staff Account</h2>
-          <p className="text-gray-600 mt-1">Hospital Queue System</p>
+          <p className="eyebrow mt-4">Staff onboarding</p>
+          <h2 className="mt-2 text-2xl font-bold text-slate-950">Create Staff Account</h2>
+          <p className="mt-1 text-slate-500">Hospital Queue System</p>
         </div>
 
         {error ? <ErrorAlert message={error} onDismiss={() => setError('')} /> : null}
@@ -98,9 +99,9 @@ const RegisterPage = () => {
           <SuccessAlert message={success} onDismiss={() => setSuccess('')} autoDismissMs={2000} />
         ) : null}
 
-        <form onSubmit={handleSubmit}>
-          <div className="mb-4">
-            <label className="block text-gray-700 font-semibold mb-2">Full Name *</label>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="mb-2 block font-semibold text-slate-700">Full Name *</label>
             <input
               type="text"
               name="name"
@@ -112,8 +113,8 @@ const RegisterPage = () => {
             />
           </div>
 
-          <div className="mb-4">
-            <label className="block text-gray-700 font-semibold mb-2">Email Address *</label>
+          <div>
+            <label className="mb-2 block font-semibold text-slate-700">Email Address *</label>
             <input
               type="email"
               name="email"
@@ -125,8 +126,8 @@ const RegisterPage = () => {
             />
           </div>
 
-          <div className="mb-4">
-            <label className="block text-gray-700 font-semibold mb-2">Role *</label>
+          <div>
+            <label className="mb-2 block font-semibold text-slate-700">Role *</label>
             <select
               name="role"
               value={formData.role}
@@ -144,8 +145,8 @@ const RegisterPage = () => {
           </div>
 
           {formData.role === 'Doctor' ? (
-            <div className="mb-4">
-              <label className="block text-gray-700 font-semibold mb-2">Department *</label>
+            <div>
+              <label className="mb-2 block font-semibold text-slate-700">Department *</label>
               <select
                 name="department"
                 value={formData.department}
@@ -166,8 +167,8 @@ const RegisterPage = () => {
             </div>
           ) : null}
 
-          <div className="mb-4">
-            <label className="block text-gray-700 font-semibold mb-2">Password *</label>
+          <div>
+            <label className="mb-2 block font-semibold text-slate-700">Password *</label>
             <input
               type="password"
               name="password"
@@ -179,8 +180,8 @@ const RegisterPage = () => {
             />
           </div>
 
-          <div className="mb-6">
-            <label className="block text-gray-700 font-semibold mb-2">Confirm Password *</label>
+          <div>
+            <label className="mb-2 block font-semibold text-slate-700">Confirm Password *</label>
             <input
               type="password"
               name="confirmPassword"
@@ -192,14 +193,14 @@ const RegisterPage = () => {
             />
           </div>
 
-          <button type="submit" disabled={isLoading} className="btn-primary w-full mb-4">
+          <button type="submit" disabled={isLoading} className="btn-primary w-full">
             {isLoading ? 'Creating account...' : 'Register'}
           </button>
         </form>
 
-        <p className="text-center text-gray-600">
+        <p className="mt-6 text-center text-slate-600">
           Already have an account?{' '}
-          <Link to="/login" className="text-blue-600 hover:underline font-semibold">
+          <Link to="/login" className="font-semibold text-blue-600 hover:underline">
             Login here
           </Link>
         </p>
